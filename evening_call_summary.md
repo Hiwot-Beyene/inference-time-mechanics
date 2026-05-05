@@ -1,0 +1,5 @@
+# Evening call summary — Day 1 (inference-time mechanics)
+
+The asker said the early draft was clear on attention sinks but too generic: it did not map cleanly to **their** transcript shape—**system message first**, then a **large user JSON** blob—and to **JSON-only / no markdown** compliance in their **`generate()`**-style inference loop. They asked for an explicit bridge from **“everything is in KV after prefill”** to **why early system lines still beat a buried late reminder** at decode time.
+
+The writer revised to name **prefill vs decode** roles (KV stores the prefix; each decode step re-weights keys via attention), tied **streaming** to visible early drift, and added **constraint sandwiching** plus **structured decoding** as a concrete mitigation with **token-length / ambiguity** tradeoffs. The asker also wanted **append vs rewrite-first-lines** called out for long structured context (e.g. bench-style summaries) versus **stable-prefix** edits; the writer added that operational distinction and a simple **A/B reminder placement** check on long contexts.
